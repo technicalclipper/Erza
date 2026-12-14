@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS} from '../config';
-import {INTER} from '../fonts';
+import {SANS, SERIF} from '../fonts';
 import {EASE_IN, EXPO_OUT, prog} from '../lib/anim';
 import {RichText} from './Emoji';
 
@@ -14,8 +14,8 @@ export type HeadlineLine = {
 };
 
 /**
- * Kinetic headline: words rise in one after another (50 ms stagger, expo-out, blur to sharp),
- * and leave together with a soft blur.
+ * Kinetic serif headline (same type as the pitch deck): words rise in one after another
+ * (50 ms stagger, expo-out, soft blur to sharp) and leave together. Coloured lines are set in italic.
  */
 export const Headline: React.FC<{
   frame: number;
@@ -38,7 +38,7 @@ export const Headline: React.FC<{
         top: y,
         transform: `translate(${align === 'center' ? '-50%' : '0'}, -50%) translateY(${-exit * 26}px)`,
         textAlign: align,
-        fontFamily: INTER,
+        fontFamily: SERIF,
         color: COLORS.text,
         opacity: 1 - exit,
         filter: exit > 0.01 ? `blur(${exit * 10}px)` : undefined,
@@ -46,15 +46,20 @@ export const Headline: React.FC<{
     >
       {lines.map((line, li) => {
         const words = line.text.split(' ');
-        const fs = line.size ?? size;
+        // Instrument Serif is narrow and light, so it runs larger than the old sans sizes.
+        const sub = line.color === COLORS.textDim;
+        const fs = (line.size ?? size) * (sub ? 1 : 1.32);
+        const accent = line.color !== undefined && !sub;
         return (
           <div
             key={li}
             style={{
               fontSize: fs,
-              fontWeight: line.weight ?? 700,
-              letterSpacing: '-0.02em',
-              lineHeight: 1.08,
+              fontFamily: sub ? SANS : SERIF,
+              fontWeight: 400,
+              fontStyle: accent ? 'italic' : 'normal',
+              letterSpacing: '-0.015em',
+              lineHeight: 1.02,
               whiteSpace: 'nowrap',
               color: line.color ?? COLORS.text,
               marginTop: li === 0 ? 0 : line.marginTop ?? 0,
@@ -69,7 +74,7 @@ export const Headline: React.FC<{
                       display: 'inline-block',
                       opacity: p,
                       transform: `translateY(${(1 - p) * 0.42}em)`,
-                      filter: p < 0.99 ? `blur(${(1 - p) * 12}px)` : undefined,
+                      filter: p < 0.99 ? `blur(${(1 - p) * 6}px)` : undefined,
                     }}
                   >
                     <RichText text={w} />

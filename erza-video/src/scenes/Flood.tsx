@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
-import {INTER} from '../fonts';
+import {MONO, SANS, SERIF} from '../fonts';
 import {EASE_IN, EXPO_OUT, clamp, inOut, prog, springAt} from '../lib/anim';
 import {CARD, LEFT_COL, LIST_TOP, PITCH, SCREEN} from '../layout';
 import {ARRIVALS, F, counterAt, floodClockMinutes, formatClock} from '../timeline';
@@ -109,7 +109,7 @@ export const FloodCounter: React.FC<{frame: number}> = ({frame}) => {
         position: 'absolute',
         right: 110,
         top: 84,
-        fontFamily: INTER,
+        fontFamily: SANS,
         fontWeight: 500,
         color: COLORS.textDim,
         opacity: vis,
@@ -119,10 +119,10 @@ export const FloodCounter: React.FC<{frame: number}> = ({frame}) => {
         textAlign: 'right',
       }}
     >
-      <div style={{fontSize: 22, fontWeight: 600, letterSpacing: '0.04em', color: COLORS.textFaint}}>{TEXT.counterLabel}</div>
+      <div style={{fontFamily: MONO, fontSize: 18, letterSpacing: '0.08em', textTransform: 'uppercase', color: COLORS.textFaint}}>{TEXT.counterLabel}</div>
       <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'flex-end', gap: 12, marginTop: 2}}>
-        <span style={{color: COLORS.text, fontWeight: 700, fontSize: 64, letterSpacing: '-0.03em', lineHeight: 1}}>{n}</span>
-        <span style={{fontSize: 26}}>{TEXT.counterSuffix}</span>
+        <span style={{fontFamily: SERIF, color: COLORS.text, fontWeight: 400, fontSize: 84, letterSpacing: '-0.02em', lineHeight: 1}}>{n}</span>
+        <span style={{fontFamily: MONO, fontSize: 18, letterSpacing: '0.08em', textTransform: 'uppercase'}}>{TEXT.counterSuffix}</span>
       </div>
     </div>
   );

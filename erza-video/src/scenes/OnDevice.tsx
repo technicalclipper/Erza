@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
-import {INTER} from '../fonts';
+import {SANS} from '../fonts';
 import {EASE_IN, EASE_IN_OUT, EXPO_OUT, bounce, inOut, mix, popAt, prog, roundRectPath, roundRectPerimeter} from '../lib/anim';
 import {LEFT_COL, PHONE, SCREEN} from '../layout';
 import {F, rand} from '../timeline';
@@ -23,7 +23,7 @@ export const ScreenParticles: React.FC<{frame: number}> = ({frame}) => {
           style={{
             position: 'absolute',
             inset: 0,
-            background: `radial-gradient(circle at 50% 50%, rgba(150,136,255,${0.55 * flash}) 0%, rgba(124,108,255,0) 70%)`,
+            background: `radial-gradient(circle at 50% 50%, rgba(255,122,98,${0.55 * flash}) 0%, rgba(255,106,85,0) 70%)`,
           }}
         />
       )}
@@ -37,7 +37,7 @@ export const ScreenParticles: React.FC<{frame: number}> = ({frame}) => {
           const x = bounce(m + rand(i * 1.9) * (SCREEN.w - 2 * m) + Math.cos(ang) * speed * t, m, SCREEN.w - m);
           const y = bounce(m + rand(i * 8.3) * (SCREEN.h - 2 * m) + Math.sin(ang) * speed * t, m, SCREEN.h - m);
           const kind = rand(i * 9.9);
-          const color = kind < 0.16 ? COLORS.priority : kind < 0.34 ? COLORS.silent : '#B4AAFF';
+          const color = kind < 0.16 ? COLORS.priority : kind < 0.34 ? COLORS.silent : '#FFB4A2';
           const g = s * 4;
           return (
             <div
@@ -85,7 +85,7 @@ export const MiniPipeline: React.FC<{frame: number}> = ({frame}) => {
       }}
     >
       <svg width={440} height={80}>
-        <line x1={30} y1={40} x2={360} y2={40} stroke="rgba(167,157,255,0.5)" strokeWidth={2.5} />
+        <line x1={30} y1={40} x2={360} y2={40} stroke="rgba(255,154,133,0.5)" strokeWidth={2.5} />
         {[30, 140, 250].map((x) => (
           <circle key={x} cx={x} cy={40} r={14} fill={withAlpha(COLORS.accent, 0.5)} stroke={COLORS.accentLight} strokeWidth={2} />
         ))}
@@ -96,7 +96,7 @@ export const MiniPipeline: React.FC<{frame: number}> = ({frame}) => {
 };
 
 /**
- * The indigo boundary: traced around the phone in scene 7, then morphs into the logo squircle in scene 8.
+ * The coral boundary: traced around the phone in scene 7, then morphs into the logo squircle in scene 8.
  */
 export const Boundary: React.FC<{frame: number}> = ({frame}) => {
   const b0 = F(T.boundary);
@@ -158,11 +158,11 @@ const Cloud: React.FC<{frame: number}> = ({frame}) => {
           <path
             d="M62 140h100a36 36 0 0 0 6-71.5A52 52 0 0 0 68 58a41 41 0 0 0-6 82z"
             fill="rgba(255,255,255,0.04)"
-            stroke="rgba(245,245,247,0.8)"
+            stroke="rgba(251,238,230,0.8)"
             strokeWidth={4}
             strokeLinejoin="round"
           />
-          <path d="M110 122V84M94 99l16-16 16 16" fill="none" stroke="rgba(245,245,247,0.8)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M110 122V84M94 99l16-16 16 16" fill="none" stroke="rgba(251,238,230,0.8)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
         </g>
         <line
           x1={34}
@@ -225,7 +225,7 @@ export const EndCard: React.FC<{frame: number}> = ({frame}) => {
           top: 972,
           transform: `translate(-50%, ${(1 - footer) * 10}px)`,
           opacity: footer * 0.6,
-          fontFamily: INTER,
+          fontFamily: SANS,
           fontSize: 20,
           fontWeight: 500,
           letterSpacing: '0.04em',

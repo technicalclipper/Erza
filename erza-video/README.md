@@ -4,6 +4,12 @@ A 63-second motion graphic (1920×1080, 60 fps, H.264, yuv420p) built in code wi
 
 The current render is [out/erza-demo.mp4](out/erza-demo.mp4). The brief it was built from is [BRIEF.md](BRIEF.md).
 
+## Look and sound
+
+- **Theme:** the same as the pitch deck (`../deck`). Warm near-black `#0D0908`, coral `#FF6A55` and salmon `#FF9A85`, Instrument Serif headlines (accent lines in italic), Instrument Sans for UI and DM Mono for labels. The deck's grainy coral glow photo (`public/bg.jpg`) is the backdrop. It sits on the phone's side, under centred moments, and fills the frame for the logo.
+- **Transitions:** each scene cut (`T.cuts` in `src/config.ts`) gets a coral light sweep across the frame (`Sweep` in `src/components/Effects.tsx`). The phone itself still moves continuously between scenes.
+- **Sound:** every cut has its own sweep sound: a riser, a whoosh panned with the light, and a soft low hit. A quiet warm pad runs under the whole film. All of it is synthesized in `scripts/make-sfx.ts`.
+
 ## Setup
 
 You need Node.js 18 or newer (it was built with Node 26) and npm. It works on Windows, macOS and Linux.
@@ -44,7 +50,7 @@ npx tsc --noEmit
 
 | Path | What it is |
 |---|---|
-| `src/config.ts` | **Start here.** All text, colors, timings (`T`, in seconds) and the pipeline cards (scores, chips, decisions) |
+| `src/config.ts` | **Start here.** All text, colors, timings (`T`, in seconds, including the transition `cuts`) and the pipeline cards (scores, chips, decisions) |
 | `src/scenes/` | One file per scene group: Flood, Rewind, Setup, Pipeline, Replay, OnDevice |
 | `src/components/` | Phone, notification card, score dial, logo (`ErzaMark.tsx`), headlines, effects |
 | `src/rig.ts` | Where the phone is and how big it is over the whole film, plus the camera push-ins |

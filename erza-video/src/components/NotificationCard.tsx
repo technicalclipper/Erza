@@ -1,6 +1,6 @@
 import React from 'react';
 import {APPS, AppId, COLORS} from '../config';
-import {INTER} from '../fonts';
+import {SANS} from '../fonts';
 import {CARD} from '../layout';
 import {AppIcon} from './AppIcon';
 import {RichText} from './Emoji';
@@ -57,11 +57,11 @@ export const NotificationCard: React.FC<CardProps> = ({
         padding: `${pad - 2}px ${pad + 1}px`,
         borderRadius: 20,
         background: solid
-          ? 'linear-gradient(180deg, rgba(60,60,80,0.98) 0%, rgba(42,42,58,0.98) 100%)'
-          : 'linear-gradient(180deg, rgba(64,64,86,0.80) 0%, rgba(42,42,58,0.80) 100%)',
+          ? 'linear-gradient(180deg, rgba(74,60,54,0.98) 0%, rgba(52,42,38,0.98) 100%)'
+          : 'linear-gradient(180deg, rgba(78,62,56,0.80) 0%, rgba(52,42,38,0.80) 100%)',
         border: `1px solid ${COLORS.cardBorder}`,
         boxShadow: shadows.join(', '),
-        fontFamily: INTER,
+        fontFamily: SANS,
         color: COLORS.text,
         display: 'flex',
         flexDirection: 'column',
@@ -89,7 +89,7 @@ export const NotificationCard: React.FC<CardProps> = ({
       >
         <RichText text={title} />
       </div>
-      <div style={{...ellipsis, fontSize: large ? 19 : 15, fontWeight: 400, marginTop: 3, color: 'rgba(245,245,247,0.74)'}}>
+      <div style={{...ellipsis, fontSize: large ? 19 : 15, fontWeight: 400, marginTop: 3, color: 'rgba(251,238,230,0.74)'}}>
         <RichText text={body} />
       </div>
     </div>
@@ -111,7 +111,7 @@ export const Pill: React.FC<{color: string; children: React.ReactNode; size?: nu
 }) => (
   <div
     style={{
-      fontFamily: INTER,
+      fontFamily: SANS,
       fontSize: size,
       fontWeight: 600,
       color,

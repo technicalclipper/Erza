@@ -1,6 +1,7 @@
 import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {COLORS} from '../config';
-import {EASE_IN, EXPO_OUT, clamp, prog} from '../lib/anim';
+import {EASE_IN, EASE_IN_OUT, EXPO_OUT, clamp, prog} from '../lib/anim';
 import {rand} from '../timeline';
 import {withAlpha} from './NotificationCard';
 
@@ -95,7 +96,7 @@ export const Dust: React.FC<{
   color?: string;
   count?: number;
   drift?: number;
-}> = ({frame, at, x, y, w, h, seed, color = '#9AA0AE', count = 90, drift = 1}) => {
+}> = ({frame, at, x, y, w, h, seed, color = '#AEA09A', count = 90, drift = 1}) => {
   const d = frame - at;
   if (d < 0 || d > 70) return null;
   return (
@@ -133,45 +134,105 @@ export const Dust: React.FC<{
   );
 };
 
-/** Full-frame background: base colour, radial glows, and a scene-tinted wash. */
-export const Background: React.FC<{glowX: number; glowY: number; indigo: number; coral: number}> = ({
+const BG = staticFile('bg.jpg');
+
+/** The pitch deck's grainy coral glow photo, faded into the base colour from one side. */
+const GlowPhoto: React.FC<{o: number; grad: string; pos: string}> = ({o, grad, pos}) =>
+  o > 0.005 ? (
+    <AbsoluteFill style={{opacity: o}}>
+      <Img src={BG} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos}} />
+      {grad && <AbsoluteFill style={{background: grad}} />}
+    </AbsoluteFill>
+  ) : null;
+
+/**
+ * Full-frame background, same look as the pitch deck: the glow sits on the phone's side
+ * (glow-r / glow-l), under centred moments (glow-b), and fills the frame for the logo (cover).
+ */
+export const Background: React.FC<{glowX: number; glowY: number; warm: number; coral: number; cover: number}> = ({
   glowX,
   glowY,
-  indigo,
+  warm,
   coral,
-}) => (
-  <div style={{position: 'absolute', inset: 0, background: COLORS.bg, overflow: 'hidden'}}>
-    <div
-      style={{
-        position: 'absolute',
-        inset: 0,
-        background: 'radial-gradient(75% 85% at 50% 42%, rgba(38,36,62,0.85) 0%, rgba(11,11,16,0) 70%)',
-      }}
-    />
-    <div
-      style={{
-        position: 'absolute',
-        left: glowX - 700,
-        top: glowY - 600,
-        width: 1400,
-        height: 1200,
-        background: `radial-gradient(closest-side, rgba(124,108,255,${0.24 * indigo}) 0%, rgba(124,108,255,0) 100%)`,
-      }}
-    />
-    {coral > 0 && (
+  cover,
+}) => {
+  const side = clamp((glowX - 960) / 260, -1, 1);
+  const base = 0.85 * warm * (1 - cover);
+  return (
+    <div style={{position: 'absolute', inset: 0, background: COLORS.bg, overflow: 'hidden'}}>
+      <GlowPhoto o={base * Math.max(0, side)} pos="right top" grad="linear-gradient(90deg, #0D0908 36%, rgba(13,9,8,0.5) 100%)" />
+      <GlowPhoto o={base * Math.max(0, -side)} pos="left bottom" grad="linear-gradient(270deg, #0D0908 38%, rgba(13,9,8,0.5) 100%)" />
+      <GlowPhoto o={base * (1 - Math.abs(side))} pos="center bottom" grad="linear-gradient(180deg, #0D0908 34%, rgba(13,9,8,0.45) 100%)" />
+      <GlowPhoto o={cover} pos="center" grad="radial-gradient(60% 60% at 50% 45%, rgba(13,9,8,0.55) 0%, rgba(13,9,8,0) 100%)" />
       <div
         style={{
           position: 'absolute',
-          left: glowX - 650,
-          top: glowY - 520,
-          width: 1300,
-          height: 1040,
-          background: `radial-gradient(closest-side, rgba(255,90,95,${0.2 * coral}) 0%, rgba(255,90,95,0) 100%)`,
+          left: glowX - 700,
+          top: glowY - 600,
+          width: 1400,
+          height: 1200,
+          background: `radial-gradient(closest-side, rgba(255,106,85,${0.14 * warm}) 0%, rgba(255,106,85,0) 100%)`,
         }}
       />
-    )}
-  </div>
-);
+      {coral > 0 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: glowX - 650,
+            top: glowY - 520,
+            width: 1300,
+            height: 1040,
+            background: `radial-gradient(closest-side, rgba(255,83,64,${0.2 * coral}) 0%, rgba(255,83,64,0) 100%)`,
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+/**
+ * Scene transition: a band of the coral glow sweeps across the frame (screen blend) with a
+ * bright leading edge, centred on the cut at frame `at`. `dir` 1 = left to right.
+ */
+export const Sweep: React.FC<{frame: number; at: number; dir?: 1 | -1; dur?: number}> = ({frame, at, dir = 1, dur = 44}) => {
+  const u = (frame - (at - dur / 2)) / dur;
+  if (u <= 0 || u >= 1) return null;
+  const e = EASE_IN_OUT(u);
+  const x = dir === 1 ? -1300 + e * 4500 : 3200 - e * 4500;
+  const a = Math.sin(Math.PI * u);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: x - 700,
+          top: -300,
+          width: 1400,
+          height: 1680,
+          transform: `rotate(${dir * 14}deg) scaleX(${1 + a * 0.6})`,
+          opacity: a * 0.95,
+          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent)',
+          maskImage: 'linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent)',
+        }}
+      >
+        <Img src={BG} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right top', filter: 'blur(18px) saturate(1.2)'}} />
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: dir === 1 ? '58%' : '40%',
+            width: 3,
+            background: 'linear-gradient(180deg, transparent, rgba(255,226,210,0.9), transparent)',
+            boxShadow: '0 0 40px 10px rgba(255,140,110,0.6)',
+          }}
+        />
+      </div>
+      {/* the whole frame lifts slightly as the band passes */}
+      <AbsoluteFill style={{background: `rgba(255,106,85,${0.07 * a})`}} />
+    </AbsoluteFill>
+  );
+};
 
 /** Animated film grain + vignette, drawn over everything. */
 export const FilmFinish: React.FC<{frame: number}> = ({frame}) => (

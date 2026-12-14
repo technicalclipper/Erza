@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, PIPELINE_CARDS, PipelineCard, T, TEXT} from '../config';
-import {INTER} from '../fonts';
+import {MONO, SANS} from '../fonts';
 import {CUBIC_OUT, EASE_IN, EASE_IN_OUT, EXPO_OUT, clamp, inOut, mix, popAt, prog, springAt} from '../lib/anim';
 import {CARD, HEADSUP_TOP, LIST_TOP, PHONE, PITCH} from '../layout';
 import {F} from '../timeline';
@@ -26,7 +26,7 @@ const HU = phonePoint(HEADSUP_TOP + CARD.h / 2);
 const SLOT = [phonePoint(LIST_TOP + CARD.h / 2), phonePoint(LIST_TOP + PITCH + CARD.h / 2)];
 
 const DECISION_COLOR = {priority: COLORS.priority, muted: COLORS.muted, silent: COLORS.silent};
-const DECISION_TEXT = {priority: '#FF8387', muted: '#B3B9C6', silent: '#6FE0EC'};
+const DECISION_TEXT = {priority: '#FF8A70', muted: '#C6B9B3', silent: '#FFD9C2'};
 
 const moveDur = (a: number, b: number) => Math.min(F(0.45), (b - a) * 0.85);
 
@@ -89,7 +89,7 @@ const NodeGlyph: React.FC<{i: number}> = ({i}) => (
 const Chip: React.FC<{text: string; p: number; lit?: string; style?: React.CSSProperties}> = ({text, p, lit, style}) => (
   <div
     style={{
-      fontFamily: INTER,
+      fontFamily: SANS,
       fontSize: 20,
       fontWeight: 600,
       color: lit ? '#fff' : COLORS.text,
@@ -148,10 +148,10 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
           top: 168,
           transform: `translate(-50%, ${(1 - nodeIn(0)) * 14}px)`,
           opacity: Math.min(1, nodeIn(0)),
-          fontFamily: INTER,
+          fontFamily: MONO,
           fontSize: 19,
-          fontWeight: 700,
-          letterSpacing: '0.2em',
+          fontWeight: 400,
+          letterSpacing: '0.12em',
           textTransform: 'uppercase',
           color: COLORS.accentLight,
           display: 'flex',
@@ -169,9 +169,9 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         <defs>
           <linearGradient id="trackGrad" gradientUnits="userSpaceOnUse" x1={NODES_X[0]} y1={0} x2={NODES_X[3] - DIAL_R} y2={0}>
-            <stop offset="0" stopColor="rgba(167,157,255,0.15)" />
-            <stop offset="0.5" stopColor="rgba(167,157,255,0.45)" />
-            <stop offset="1" stopColor="rgba(167,157,255,0.15)" />
+            <stop offset="0" stopColor="rgba(255,154,133,0.15)" />
+            <stop offset="0.5" stopColor="rgba(255,154,133,0.45)" />
+            <stop offset="1" stopColor="rgba(255,154,133,0.15)" />
           </linearGradient>
           <filter id="pulseGlow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="7" />
@@ -257,7 +257,7 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
                 top: NODE_Y + 48,
                 transform: `translate(-50%, ${(1 - p) * 10}px)`,
                 opacity: Math.min(1, p) * (0.6 + 0.4 * a),
-                fontFamily: INTER,
+                fontFamily: SANS,
                 fontSize: 21,
                 fontWeight: 600,
                 color: COLORS.text,
@@ -290,7 +290,7 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
             top: NODE_Y + DIAL_R + 44,
             transform: `translate(-50%, -50%) scale(${0.6 + 0.4 * decision.p})`,
             opacity: Math.min(1, decision.p * 1.4),
-            fontFamily: INTER,
+            fontFamily: SANS,
             fontSize: 24,
             fontWeight: 700,
             color: DECISION_TEXT[decision.c.decision],
@@ -331,7 +331,7 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
                 if (p <= 0) return null;
                 return (
                   <div style={{position: 'absolute', left: NODES_X[2], top: NODE_Y + 112, transform: 'translateX(-50%)', opacity: 1 - gone}}>
-                    <Chip text={c.rule} p={p} lit={DECISION_COLOR[c.decision] === COLORS.muted ? '#8A92A3' : DECISION_COLOR[c.decision]} />
+                    <Chip text={c.rule} p={p} lit={DECISION_COLOR[c.decision] === COLORS.muted ? '#A3928A' : DECISION_COLOR[c.decision]} />
                   </div>
                 );
               })()}
@@ -388,7 +388,7 @@ export const PipelineOverlay: React.FC<{frame: number}> = ({frame}) => {
                             bottom: 0,
                             left: mix(-120, FLOAT_W + 20, EASE_IN_OUT(read)),
                             width: 100,
-                            background: 'linear-gradient(90deg, rgba(167,157,255,0) 0%, rgba(167,157,255,0.45) 60%, rgba(220,215,255,0.8) 100%)',
+                            background: 'linear-gradient(90deg, rgba(255,154,133,0) 0%, rgba(255,154,133,0.45) 60%, rgba(255,220,206,0.8) 100%)',
                           }}
                         />
                       </div>

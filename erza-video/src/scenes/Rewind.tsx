@@ -30,7 +30,7 @@ export const RewindClock: React.FC<{frame: number; cx: number; cy: number}> = ({
       }}
     >
       <svg width={2 * R + 40} height={2 * R + 40}>
-        <circle cx={R + 20} cy={R + 20} r={R - 46} fill="none" stroke="rgba(167,157,255,0.10)" strokeWidth={1.5} />
+        <circle cx={R + 20} cy={R + 20} r={R - 46} fill="none" stroke="rgba(255,154,133,0.10)" strokeWidth={1.5} />
         {Array.from({length: 60}).map((_, i) => {
           const a = (i / 60) * Math.PI * 2;
           const major = i % 5 === 0;
@@ -46,21 +46,21 @@ export const RewindClock: React.FC<{frame: number; cx: number; cy: number}> = ({
               y1={y0}
               x2={x1}
               y2={y1}
-              stroke={major ? 'rgba(200,192,255,0.75)' : 'rgba(200,192,255,0.32)'}
+              stroke={major ? 'rgba(255,196,178,0.75)' : 'rgba(255,196,178,0.32)'}
               strokeWidth={major ? 4 : 2}
               strokeLinecap="round"
             />
           );
         })}
         {/* hands */}
-        <line x1={R + 20} y1={R + 20} x2={R + 20} y2={110} stroke="rgba(167,157,255,0.55)" strokeWidth={4} strokeLinecap="round" />
-        <line x1={R + 20} y1={R + 20} x2={R + 20 + 300} y2={R + 20} stroke="rgba(167,157,255,0.35)" strokeWidth={6} strokeLinecap="round" />
+        <line x1={R + 20} y1={R + 20} x2={R + 20} y2={110} stroke="rgba(255,154,133,0.55)" strokeWidth={4} strokeLinecap="round" />
+        <line x1={R + 20} y1={R + 20} x2={R + 20 + 300} y2={R + 20} stroke="rgba(255,154,133,0.35)" strokeWidth={6} strokeLinecap="round" />
       </svg>
     </div>
   );
 };
 
-/** Indigo light, converging particles and the Erza mark forming. */
+/** Coral light, converging particles and the Erza mark forming. */
 export const LogoReveal: React.FC<{frame: number}> = ({frame}) => {
   const start = F(T.rewindEnd) - 6;
   const form = F(T.logoForm);
@@ -88,7 +88,7 @@ export const LogoReveal: React.FC<{frame: number}> = ({frame}) => {
           width: 1040,
           height: 1040,
           borderRadius: '50%',
-          background: `radial-gradient(closest-side, rgba(150,136,255,${0.55 * light}) 0%, rgba(124,108,255,${0.22 * light}) 35%, rgba(124,108,255,0) 100%)`,
+          background: `radial-gradient(closest-side, rgba(255,122,98,${0.55 * light}) 0%, rgba(255,106,85,${0.22 * light}) 35%, rgba(255,106,85,0) 100%)`,
         }}
       />
       {/* converging particles */}
@@ -112,7 +112,7 @@ export const LogoReveal: React.FC<{frame: number}> = ({frame}) => {
               height: s,
               borderRadius: '50%',
               background:
-                'radial-gradient(circle, #E4DFFF 0%, #C9C1FF 9%, rgba(150,136,255,0.5) 13%, rgba(150,136,255,0.12) 30%, rgba(150,136,255,0) 50%)',
+                'radial-gradient(circle, #FFE4DA 0%, #FFC9BA 9%, rgba(255,122,98,0.5) 13%, rgba(255,122,98,0.12) 30%, rgba(255,122,98,0) 50%)',
               opacity: Math.sin(u * Math.PI) * 0.95,
             }}
           />

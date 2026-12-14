@@ -2,7 +2,7 @@ import React from 'react';
 import {COLORS} from '../config';
 
 /**
- * Erza logo mark: an indigo squircle holding three sorted "notification" bars (an E without a spine)
+ * Erza logo mark: a coral squircle holding three sorted "notification" bars (an E without a spine)
  * plus a coral badge. Every part has its own 0..1 progress so it can be built up on screen.
  */
 export const ErzaMark: React.FC<{
@@ -29,7 +29,7 @@ export const ErzaMark: React.FC<{
             width: size * 2.2,
             height: size * 2.2,
             borderRadius: '50%',
-            background: `radial-gradient(circle, rgba(124,108,255,${0.45 * glow}) 0%, rgba(124,108,255,0) 65%)`,
+            background: `radial-gradient(circle, rgba(255,106,85,${0.45 * glow}) 0%, rgba(255,106,85,0) 65%)`,
           }}
         />
       )}
@@ -38,7 +38,7 @@ export const ErzaMark: React.FC<{
           position: 'absolute',
           inset: 0,
           borderRadius: r,
-          background: 'linear-gradient(140deg, #9A8CFF 0%, #7C6CFF 45%, #5A48E6 100%)',
+          background: 'linear-gradient(140deg, #FF9A85 0%, #FF6A55 45%, #E8503A 100%)',
           opacity: fill,
           boxShadow: `0 ${size * 0.12}px ${size * 0.35}px rgba(80,60,220,${0.45 * fill}), inset 0 ${size * 0.012}px 0 rgba(255,255,255,0.35)`,
         }}
@@ -49,7 +49,7 @@ export const ErzaMark: React.FC<{
             position: 'absolute',
             inset: 0,
             borderRadius: r,
-            border: `${Math.max(1.5, size * 0.018)}px solid rgba(167,157,255,${outline})`,
+            border: `${Math.max(1.5, size * 0.018)}px solid rgba(255,154,133,${outline})`,
           }}
         />
       )}
@@ -79,7 +79,7 @@ export const ErzaMark: React.FC<{
           height: size * 0.21,
           borderRadius: '50%',
           background: COLORS.priority,
-          boxShadow: `0 0 ${size * 0.15}px rgba(255,90,95,0.6), inset 0 ${size * 0.01}px 0 rgba(255,255,255,0.35)`,
+          boxShadow: `0 0 ${size * 0.15}px rgba(255,83,64,0.6), inset 0 ${size * 0.01}px 0 rgba(255,255,255,0.35)`,
           transform: `scale(${badge})`,
           opacity: Math.min(1, badge * 1.5),
         }}

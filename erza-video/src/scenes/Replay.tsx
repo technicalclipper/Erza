@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
-import {INTER} from '../fonts';
+import {SANS} from '../fonts';
 import {EASE_IN, EXPO_OUT, clamp, inOut, mix, popAt, prog, springAt} from '../lib/anim';
 import {CARD, HEADSUP_TOP, LEFT_COL, LIST_TOP, SCREEN} from '../layout';
 import {F, formatClock} from '../timeline';
@@ -33,7 +33,7 @@ const Bubble: React.FC<{side: 'left' | 'right'; p: number; children: React.React
         borderRadius: 16,
         borderBottomLeftRadius: side === 'left' ? 5 : 16,
         borderBottomRightRadius: side === 'right' ? 5 : 16,
-        background: side === 'left' ? 'rgba(255,255,255,0.10)' : `linear-gradient(135deg, #8E80FF, ${COLORS.accent})`,
+        background: side === 'left' ? 'rgba(255,255,255,0.10)' : `linear-gradient(135deg, #FF7A62, ${COLORS.accent})`,
         color: COLORS.text,
         transform: `scale(${0.5 + 0.5 * p})`,
         transformOrigin: side === 'left' ? 'left bottom' : 'right bottom',
@@ -110,10 +110,10 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
           display: 'flex',
           alignItems: 'center',
           gap: 7,
-          fontFamily: INTER,
+          fontFamily: SANS,
           fontSize: 13.5,
           fontWeight: 600,
-          color: '#CFC9FF',
+          color: '#FFCFC0',
           background: withAlpha(COLORS.accent, 0.22),
           border: `1px solid ${withAlpha(COLORS.accent, 0.5)}`,
           borderRadius: 999,
@@ -121,7 +121,7 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
           whiteSpace: 'nowrap',
         }}
       >
-        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#CFC9FF" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#FFCFC0" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="7" width="18" height="13" rx="2.5" />
           <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
         </svg>
@@ -147,13 +147,13 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
             boxSizing: 'border-box',
             padding: PAD,
             borderRadius: 22,
-            background: 'linear-gradient(180deg, rgba(66,52,70,0.98) 0%, rgba(44,40,56,0.98) 100%)',
+            background: 'linear-gradient(180deg, rgba(70,46,40,0.98) 0%, rgba(52,40,36,0.98) 100%)',
             boxShadow: [
               `0 0 0 1.5px ${withAlpha(COLORS.priority, 0.9)}`,
               `0 0 ${30 + 40 * glowPulse}px ${6 + 10 * glowPulse}px ${withAlpha(COLORS.priority, 0.28 + 0.3 * glowPulse)}`,
               '0 16px 36px rgba(0,0,0,0.45)',
             ].join(', '),
-            fontFamily: INTER,
+            fontFamily: SANS,
             color: COLORS.text,
             opacity: clamp(pp * 2),
             overflow: 'hidden',
@@ -200,7 +200,7 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
                   padding: '0 18px',
                   borderRadius: 20,
                   background: withAlpha(COLORS.accent, 0.22),
-                  color: '#CFC9FF',
+                  color: '#FFCFC0',
                   fontSize: 15,
                   fontWeight: 700,
                   display: 'flex',
@@ -240,7 +240,7 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
                     width: 40,
                     height: 40,
                     borderRadius: 20,
-                    background: `linear-gradient(135deg, #9A8CFF, ${COLORS.accent})`,
+                    background: `linear-gradient(135deg, #FF9A85, ${COLORS.accent})`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -290,18 +290,18 @@ export const ReplayScreen: React.FC<{frame: number}> = ({frame}) => {
             display: 'flex',
             alignItems: 'center',
             gap: 8,
-            fontFamily: INTER,
+            fontFamily: SANS,
             fontSize: 14,
             fontWeight: 600,
-            color: '#C3C8D3',
-            background: 'rgba(91,97,112,0.35)',
-            border: '1px solid rgba(160,168,184,0.35)',
+            color: '#D3C8C3',
+            background: 'rgba(110,98,92,0.35)',
+            border: '1px solid rgba(184,168,160,0.35)',
             borderRadius: 999,
             padding: '7px 14px',
             whiteSpace: 'nowrap',
           }}
         >
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#C3C8D3" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#D3C8C3" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M3 3l18 18" />
           </svg>
           {TEXT.mutedPill} {mutedCount}

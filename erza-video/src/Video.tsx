@@ -5,7 +5,7 @@ import {EXPO_OUT, inOut, mix, prog} from './lib/anim';
 import {PHONE} from './layout';
 import {cameraAt, phoneAt} from './rig';
 import {F} from './timeline';
-import {Background, FilmFinish} from './components/Effects';
+import {Background, FilmFinish, Sweep} from './components/Effects';
 import {PhoneBody} from './components/Phone';
 import {FloodCounter, FloodHeadlines, FloodScreen, floodCoral} from './scenes/Flood';
 import {LogoReveal, RewindClock} from './scenes/Rewind';
@@ -43,7 +43,7 @@ export const ErzaVideo: React.FC = () => {
   const shake = frame >= F(T.phoneIn) ? Math.sin(frame * 2.4) * 3 * shakeAmt : 0;
 
   const coral = floodCoral(frame);
-  const indigo = mix(0.55, 1, prog(frame, F(T.rewindEnd), 60)) * (1 - 0.6 * coral);
+  const warm = mix(0.55, 1, prog(frame, F(T.rewindEnd), 60)) * (1 - 0.6 * coral);
   const toPipeline = inOut(frame, F(T.pipelineIn), 50, F(T.s5Out), 40);
   const toLogo = Math.max(
     inOut(frame, F(T.rewindEnd), 30, F(T.s3Out), 30),
@@ -55,7 +55,7 @@ export const ErzaVideo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <Background glowX={glowX} glowY={glowY} indigo={indigo} coral={coral} />
+      <Background glowX={glowX} glowY={glowY} warm={warm} coral={coral} cover={toLogo} />
       {fromBlack > 0 && <AbsoluteFill style={{background: '#000', opacity: fromBlack}} />}
 
       <AbsoluteFill style={{transform: `scale(${cam})`, transformOrigin: '960px 540px'}}>
@@ -88,6 +88,9 @@ export const ErzaVideo: React.FC = () => {
       </AbsoluteFill>
 
       <FloodCounter frame={frame} />
+      {T.cuts.map((c, i) => (
+        <Sweep key={c} frame={frame} at={F(c)} dir={i % 2 ? -1 : 1} />
+      ))}
       <FilmFinish frame={frame} />
       <AbsoluteFill style={{background: '#000', opacity: fadeToBlack(frame)}} />
       <Html5Audio src={staticFile('sfx/sfx.wav')} />

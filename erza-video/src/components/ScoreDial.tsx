@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, DecisionKind} from '../config';
-import {INTER} from '../fonts';
+import {MONO, SANS, SERIF} from '../fonts';
 import {withAlpha} from './NotificationCard';
 
 const START = 135;
@@ -20,9 +20,9 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
 
 /** Visual bands only: they are drawn in even thirds and carry no numbers. */
 const BANDS: {kind: DecisionKind; color: string; text: string}[] = [
-  {kind: 'muted', color: COLORS.muted, text: '#A9B0BF'},
-  {kind: 'silent', color: COLORS.silent, text: '#6FE0EC'},
-  {kind: 'priority', color: COLORS.priority, text: '#FF8387'},
+  {kind: 'muted', color: COLORS.muted, text: '#BFB0A9'},
+  {kind: 'silent', color: COLORS.silent, text: '#FFD9C2'},
+  {kind: 'priority', color: COLORS.priority, text: '#FF8A70'},
 ];
 
 export const bandFor = (v: number) => BANDS[Math.max(0, Math.min(2, Math.floor((v / 10) * 3)))];
@@ -89,23 +89,24 @@ export const ScoreDial: React.FC<{value: number; radius?: number; active: number
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: INTER,
+          fontFamily: SANS,
         }}
       >
         <div
           style={{
-            fontSize: 70,
-            fontWeight: 700,
-            letterSpacing: '-0.03em',
+            fontFamily: SERIF,
+            fontSize: 84,
+            fontWeight: 400,
+            letterSpacing: '-0.02em',
             fontVariantNumeric: 'tabular-nums',
-            color: v > 0.02 ? band.text : 'rgba(245,245,247,0.28)',
+            color: v > 0.02 ? band.text : 'rgba(251,238,230,0.28)',
             lineHeight: 1,
             opacity: 0.35 + 0.65 * active,
           }}
         >
           {v.toFixed(1)}
         </div>
-        <div style={{fontSize: 15, fontWeight: 600, letterSpacing: '0.16em', color: COLORS.textFaint, marginTop: 10}}>{label}</div>
+        <div style={{fontFamily: MONO, fontSize: 15, letterSpacing: '0.12em', color: COLORS.textFaint, marginTop: 10}}>{label}</div>
       </div>
     </div>
   );

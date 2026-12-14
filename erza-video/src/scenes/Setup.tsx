@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
-import {INTER} from '../fonts';
+import {SANS} from '../fonts';
 import {EASE_IN_OUT, EXPO_OUT, clamp, mix, popAt, prog} from '../lib/anim';
 import {LEFT_COL, SCREEN} from '../layout';
 import {F} from '../timeline';
@@ -29,7 +29,7 @@ const Toggle: React.FC<{on: number}> = ({on}) => (
       width: 52,
       height: 32,
       borderRadius: 16,
-      background: on > 0 ? `linear-gradient(90deg, ${withAlpha(COLORS.accent, on)} 0%, ${withAlpha('#9A8CFF', on)} 100%), rgba(255,255,255,0.14)` : 'rgba(255,255,255,0.14)',
+      background: on > 0 ? `linear-gradient(90deg, ${withAlpha(COLORS.accent, on)} 0%, ${withAlpha('#FF9A85', on)} 100%), rgba(255,255,255,0.14)` : 'rgba(255,255,255,0.14)',
       position: 'relative',
       flexShrink: 0,
       boxShadow: on > 0 ? `0 0 16px ${withAlpha(COLORS.accent, 0.5 * on)}` : undefined,
@@ -92,7 +92,7 @@ const RuleIcon: React.FC<{i: number}> = ({i}) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: INTER,
+        fontFamily: SANS,
         fontWeight: 700,
         fontSize: 16,
         color: '#fff',
@@ -143,9 +143,9 @@ export const SetupScreen: React.FC<{frame: number}> = ({frame}) => {
   });
 
   return (
-    <div style={{position: 'absolute', inset: 0, fontFamily: INTER, color: COLORS.text}}>
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#14131f 0%,#0c0c13 100%)'}} />
-      <div style={{position: 'absolute', left: -60, top: -80, width: 360, height: 300, background: 'radial-gradient(closest-side, rgba(124,108,255,0.22), rgba(124,108,255,0))'}} />
+    <div style={{position: 'absolute', inset: 0, fontFamily: SANS, color: COLORS.text}}>
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#1a1311 0%,#0e0a09 100%)'}} />
+      <div style={{position: 'absolute', left: -60, top: -80, width: 360, height: 300, background: 'radial-gradient(closest-side, rgba(255,106,85,0.22), rgba(255,106,85,0))'}} />
       <StatusBar time="9:12" />
       {/* app bar */}
       <div style={{position: 'absolute', left: PAD, top: 56, display: 'flex', alignItems: 'center', gap: 10}}>
@@ -217,7 +217,7 @@ export const SetupScreen: React.FC<{frame: number}> = ({frame}) => {
                       style={{
                         fontSize: 12,
                         fontWeight: 700,
-                        color: '#FF8A8D',
+                        color: '#FF9078',
                         background: withAlpha(COLORS.priority, 0.16),
                         border: `1px solid ${withAlpha(COLORS.priority, 0.5)}`,
                         borderRadius: 999,
@@ -381,7 +381,7 @@ export const SetupOverlay: React.FC<{frame: number}> = ({frame}) => {
             top: 620,
             display: 'flex',
             gap: 14,
-            fontFamily: INTER,
+            fontFamily: SANS,
             opacity: stepsIn * (1 - stepsOut),
             transform: `translateY(${(1 - stepsIn) * 18 - stepsOut * 20}px)`,
           }}

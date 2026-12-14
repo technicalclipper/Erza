@@ -101,13 +101,21 @@ export type SfxType =
   | 'receive'
   | 'key'
   | 'sub'
-  | 'shimmer';
+  | 'shimmer'
+  | 'sweep'
+  | 'bed';
 
 export type Sfx = {t: number; type: SfxType; pitch?: number; gain?: number; pan?: number; dur?: number};
 
 export const sfxEvents = (): Sfx[] => {
   const ev: Sfx[] = [];
   const fps = VIDEO.fps;
+
+  // A quiet warm bed under the whole film, so the cuts never drop to dead silence.
+  ev.push({t: 0.6, type: 'bed', gain: 1, dur: T.fadeOut + 0.6 - 0.6});
+
+  // Scene transitions: one designed sound per light sweep (riser, panned whoosh, soft low hit).
+  T.cuts.forEach((c, i) => ev.push({t: c, type: 'sweep', gain: 0.8, pan: i % 2 ? -1 : 1}));
 
   // Scene 1: a single buzz on black.
   ev.push({t: T.buzz, type: 'buzz', gain: 0.9});
@@ -139,7 +147,6 @@ export const sfxEvents = (): Sfx[] => {
   ev.push({t: T.rewindStart, type: 'rewind', gain: 0.85, dur: T.rewindEnd - T.rewindStart});
   ev.push({t: T.rewindEnd - 0.05, type: 'swell', gain: 0.7, dur: 3.6});
   ev.push({t: T.logoForm + 0.55, type: 'sparkle', gain: 0.55});
-  ev.push({t: T.s3Out + 0.1, type: 'whoosh', gain: 0.3, dur: 0.5, pitch: 1.1});
 
   // Scene 4: setup taps.
   ev.push({t: T.beat2, type: 'whoosh', gain: 0.18, dur: 0.35, pitch: 1.4});
@@ -154,7 +161,6 @@ export const sfxEvents = (): Sfx[] => {
   });
 
   // Scene 5: pipeline.
-  ev.push({t: T.s5PhoneMove, type: 'whoosh', gain: 0.3, dur: 0.6, pitch: 0.9});
   ev.push({t: T.pipelineIn, type: 'shimmer', gain: 0.35, dur: 0.9});
   PIPELINE_CARDS.forEach((c, ci) => {
     ev.push({t: c.notifAt, type: 'pop', gain: 0.55, pitch: 1.05});
@@ -179,7 +185,6 @@ export const sfxEvents = (): Sfx[] => {
   });
 
   // Scene 6: same day, different ending.
-  ev.push({t: T.s6PhoneMove, type: 'whoosh', gain: 0.3, dur: 0.6, pitch: 0.9});
   T.promos.forEach((t) => {
     ev.push({t: t + 0.17, type: 'thunk', gain: 0.38});
     ev.push({t: t + 0.17, type: 'dust', gain: 0.3, dur: 0.5});
@@ -201,7 +206,6 @@ export const sfxEvents = (): Sfx[] => {
   ev.push({t: T.cloudStrike, type: 'thunk', gain: 0.4});
 
   // Scene 8: end card.
-  ev.push({t: T.morph, type: 'whoosh', gain: 0.3, dur: 0.7, pitch: 0.8});
   ev.push({t: T.morph + 0.2, type: 'swell', gain: 0.75, dur: 4.6});
   ev.push({t: T.logoFill + 0.25, type: 'sparkle', gain: 0.5});
 

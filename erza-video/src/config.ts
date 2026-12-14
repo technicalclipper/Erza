@@ -15,17 +15,17 @@ export const VIDEO = {
 };
 
 export const COLORS = {
-  bg: '#0B0B10',
-  text: '#F5F5F7',
-  textDim: 'rgba(245,245,247,0.62)',
-  textFaint: 'rgba(245,245,247,0.40)',
-  accent: '#7C6CFF', // Erza indigo
-  accentLight: '#A79DFF',
-  priority: '#FF5A5F', // coral
-  silent: '#2EC4D6', // cyan
-  muted: '#5B6170', // slate
-  card: 'rgba(44,44,60,0.78)',
-  cardSolid: 'rgba(40,40,54,0.96)',
+  bg: '#0D0908',
+  text: '#FBEEE6',
+  textDim: 'rgba(251,238,230,0.62)',
+  textFaint: 'rgba(251,238,230,0.40)',
+  accent: '#FF6A55', // Erza coral
+  accentLight: '#FF9A85',
+  priority: '#FF5340', // hot coral
+  silent: '#FFC9A8', // sand
+  muted: '#6E625C', // warm grey
+  card: 'rgba(46,36,32,0.80)',
+  cardSolid: 'rgba(36,28,25,0.96)',
   cardBorder: 'rgba(255,255,255,0.11)',
 };
 
@@ -232,6 +232,9 @@ export const T = {
   taglineIn: 59.6,
   footerIn: 60.1,
   fadeOut: 62.4,
+
+  // Scene transitions: a coral light sweep (and its sound) centred on each cut.
+  cuts: [23.1, 32.45, 45.7, 53.2, 57.95],
 };
 
 /** Scene 5: the three notifications that run through the pipeline. */

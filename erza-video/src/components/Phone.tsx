@@ -1,21 +1,21 @@
 import React from 'react';
 import {COLORS} from '../config';
-import {INTER} from '../fonts';
+import {SANS} from '../fonts';
 import {PHONE, SCREEN} from '../layout';
 
 /** Generic modern Android phone: thin bezels, centred punch-hole, rounded corners. */
 export const PhoneBody: React.FC<{children?: React.ReactNode}> = ({children}) => (
   <div style={{position: 'relative', width: PHONE.w, height: PHONE.h}}>
     {/* side keys */}
-    <div style={{position: 'absolute', right: -3, top: 196, width: 5, height: 64, borderRadius: 3, background: 'linear-gradient(90deg,#1c1c22,#4a4a56)'}} />
-    <div style={{position: 'absolute', right: -3, top: 292, width: 5, height: 112, borderRadius: 3, background: 'linear-gradient(90deg,#1c1c22,#4a4a56)'}} />
+    <div style={{position: 'absolute', right: -3, top: 196, width: 5, height: 64, borderRadius: 3, background: 'linear-gradient(90deg,#1e1a19,#4a4442)'}} />
+    <div style={{position: 'absolute', right: -3, top: 292, width: 5, height: 112, borderRadius: 3, background: 'linear-gradient(90deg,#1e1a19,#4a4442)'}} />
     {/* body */}
     <div
       style={{
         position: 'absolute',
         inset: 0,
         borderRadius: PHONE.rOut,
-        background: 'linear-gradient(150deg,#41414d 0%,#1b1b22 32%,#101015 70%,#26262e 100%)',
+        background: 'linear-gradient(150deg,#413b39 0%,#1d1918 32%,#120d0b 70%,#2a2422 100%)',
         boxShadow: [
           '0 60px 140px rgba(0,0,0,0.70)',
           '0 18px 40px rgba(0,0,0,0.45)',
@@ -35,7 +35,7 @@ export const PhoneBody: React.FC<{children?: React.ReactNode}> = ({children}) =>
         height: SCREEN.h,
         borderRadius: PHONE.rIn,
         overflow: 'hidden',
-        background: '#05050a',
+        background: '#070504',
         isolation: 'isolate',
       }}
     >
@@ -56,7 +56,7 @@ export const PhoneBody: React.FC<{children?: React.ReactNode}> = ({children}) =>
           width: 18,
           height: 18,
           borderRadius: 9,
-          background: 'radial-gradient(circle at 40% 35%, #1d1d2a 0%, #030305 60%)',
+          background: 'radial-gradient(circle at 40% 35%, #241a16 0%, #040303 60%)',
           boxShadow: '0 0 0 1.5px rgba(255,255,255,0.05)',
         }}
       />
@@ -70,10 +70,10 @@ export const Wallpaper: React.FC = () => (
       position: 'absolute',
       inset: 0,
       background: [
-        'radial-gradient(95% 55% at 12% 6%, rgba(104,82,230,0.55) 0%, rgba(104,82,230,0) 70%)',
-        'radial-gradient(85% 50% at 100% 100%, rgba(22,120,152,0.42) 0%, rgba(22,120,152,0) 70%)',
-        'radial-gradient(70% 40% at 85% 42%, rgba(196,70,140,0.16) 0%, rgba(196,70,140,0) 70%)',
-        'linear-gradient(180deg,#13122a 0%,#0a0a15 100%)',
+        'radial-gradient(95% 55% at 12% 6%, rgba(232,80,58,0.55) 0%, rgba(232,80,58,0) 70%)',
+        'radial-gradient(85% 50% at 100% 100%, rgba(150,48,30,0.42) 0%, rgba(150,48,30,0) 70%)',
+        'radial-gradient(70% 40% at 85% 42%, rgba(255,140,100,0.16) 0%, rgba(255,140,100,0) 70%)',
+        'linear-gradient(180deg,#1d1410 0%,#0f0a09 100%)',
       ].join(', '),
     }}
   />
@@ -111,7 +111,7 @@ export const StatusBar: React.FC<{time: string}> = ({time}) => (
       justifyContent: 'space-between',
       padding: '0 30px 0 34px',
       boxSizing: 'border-box',
-      fontFamily: INTER,
+      fontFamily: SANS,
       fontSize: 15,
       fontWeight: 600,
       color: COLORS.text,
@@ -124,7 +124,7 @@ export const StatusBar: React.FC<{time: string}> = ({time}) => (
 );
 
 export const LockClock: React.FC<{time: string; date: string; opacity?: number}> = ({time, date, opacity = 1}) => (
-  <div style={{position: 'absolute', top: 62, left: 0, width: SCREEN.w, textAlign: 'center', fontFamily: INTER, color: COLORS.text, opacity}}>
+  <div style={{position: 'absolute', top: 62, left: 0, width: SCREEN.w, textAlign: 'center', fontFamily: SANS, color: COLORS.text, opacity}}>
     <div style={{fontSize: 86, fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{time}</div>
     <div style={{fontSize: 16, fontWeight: 500, marginTop: 14, color: COLORS.textDim}}>{date}</div>
   </div>

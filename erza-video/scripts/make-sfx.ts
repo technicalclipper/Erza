@@ -249,6 +249,53 @@ const synth: Record<string, (e: Sfx) => void> = {
     partial(t, 72, 38, 0.12, 0.85 * gain, 0.004, 0.45, 1.4, 0, 0.1);
     filteredNoise(t, 0.12, 0.35 * gain, () => 180, (u) => Math.pow(1 - u, 3), 1.2, () => 0, 0.05);
   },
+  sweep: ({t, gain = 1, pan = 1}) => {
+    // airy riser into the cut
+    filteredNoise(t - 0.42, 0.42, 0.22 * gain, (u) => 600 + 3800 * u * u, (u) => u * u, 0.5, (u) => pan * (u - 1) * 0.6, 0.2);
+    // the band passing: a wide whoosh that travels with the light
+    filteredNoise(
+      t - 0.12,
+      0.62,
+      0.5 * gain,
+      (u) => 2600 - 1900 * u,
+      (u) => Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.3)), 1.4) * (1 - u * 0.5),
+      0.65,
+      (u) => pan * (u * 1.6 - 0.8),
+      0.35,
+    );
+    // soft low hit on the cut
+    partial(t, 92, 46, 0.07, 0.55 * gain, 0.003, 0.22, 0.9, 0, 0.15);
+    filteredNoise(t, 0.06, 0.18 * gain, () => 260, (u) => Math.pow(1 - u, 3), 1.2, () => 0, 0.1);
+    // a faint bright tail
+    partial(t + 0.04, 1568, 1568, 0, 0.025 * gain, 0.004, 0.35, 1.2, pan * 0.4, 0.7);
+    partial(t + 0.08, 2349, 2349, 0, 0.018 * gain, 0.004, 0.3, 1.0, -pan * 0.4, 0.7);
+  },
+  bed: ({t, gain = 1, dur = 60}) => {
+    // warm A-minor-ish pad, very low, slow breathing
+    const start = Math.round(t * SR);
+    const n = Math.round(dur * SR);
+    const freqs = [55, 82.41, 110, 130.81, 164.81];
+    const amps = [0.5, 0.32, 0.3, 0.16, 0.12];
+    const phs = freqs.map(() => 0);
+    for (let k = 0; k < n; k++) {
+      const tt = k / SR;
+      const env = Math.min(1, tt / 3) * Math.min(1, (dur - tt) / 2.5);
+      const breath = 0.75 + 0.25 * Math.sin(TAU * 0.11 * tt);
+      let vl = 0;
+      let vr = 0;
+      for (let i = 0; i < freqs.length; i++) {
+        phs[i] += (TAU * freqs[i]) / SR;
+        const drift = Math.sin(TAU * (0.07 + i * 0.03) * tt) * 0.3;
+        vl += Math.sin(phs[i] * 1.0006 + drift) * amps[i];
+        vr += Math.sin(phs[i] * 0.9994 - drift) * amps[i];
+      }
+      const i = start + k;
+      if (i >= N) break;
+      L[i] += vl * 0.035 * gain * env * breath;
+      R[i] += vr * 0.035 * gain * env * breath;
+      SEND[i] += (vl + vr) * 0.006 * gain * env;
+    }
+  },
   shimmer: ({t, gain = 1, dur = 1}) => {
     for (let i = 0; i < 5; i++) {
       const start = Math.round((t + i * 0.04) * SR);
