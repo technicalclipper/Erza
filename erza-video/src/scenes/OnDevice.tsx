@@ -1,7 +1,7 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
 import {SANS} from '../fonts';
-import {EASE_IN, EASE_IN_OUT, EXPO_OUT, bounce, inOut, mix, popAt, prog, roundRectPath, roundRectPerimeter} from '../lib/anim';
+import {EASE_IN, EASE_IN_OUT, EXPO_OUT, bounce, inOut, mix, prog, roundRectPath, roundRectPerimeter} from '../lib/anim';
 import {LEFT_COL, PHONE, SCREEN} from '../layout';
 import {F, rand} from '../timeline';
 import {phoneAt} from '../rig';
@@ -202,12 +202,11 @@ export const EndCard: React.FC<{frame: number}> = ({frame}) => {
   if (frame < lf - 2) return null;
   const fill = prog(frame, lf, 30, EXPO_OUT);
   const bars: [number, number, number] = [0, 1, 2].map((i) => prog(frame, lf + 8 + i * 4, 26, EXPO_OUT)) as [number, number, number];
-  const badge = popAt(frame - (lf + 24));
   const footer = prog(frame, F(T.footerIn), 40, EXPO_OUT);
   return (
     <>
       <div style={{position: 'absolute', left: 960 - 88, top: 380 - 88}}>
-        <ErzaMark size={176} fill={fill} bars={bars} badge={badge} glow={fill} />
+        <ErzaMark size={176} fill={fill} bars={bars} glow={fill} />
       </div>
       <Headline frame={frame} x={960} y={552} align="center" size={108} lines={[{text: TEXT.wordmark, at: F(T.wordmarkIn), weight: 800}]} />
       <Headline

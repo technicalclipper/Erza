@@ -91,6 +91,6 @@ Sound effects are timed from `T` in `src/config.ts`, so they move with the pictu
 
 ## Notes
 
-- **Renaming the product:** the name is in `src/config.ts`. The logo's three bars read as an "E", so a new name also needs a new mark in `src/components/ErzaMark.tsx`.
+- **Renaming the product:** the name is in `src/config.ts`. The logo is an "E" made of three rows of dots and pills joined by liquid necks, so a new name also needs a new mark. It lives in `src/components/ErzaMark.tsx` here and in `deck/components/ErzaMark.tsx` and `deck/app/icon.svg` in the deck.
 - **Committing renders:** `out/erza-demo.mp4` is tracked so everyone can watch the current cut. Each new render adds about 30 MB to the repo's history, so commit only renders worth keeping.
 - **Windows long paths:** if the project sits in a very deep folder (path over 260 characters), Windows can't launch Remotion's Chrome and rendering fails with `ENOENT`. Move the project to a shorter path. Or copy `node_modules/.remotion/chrome-headless-shell/<version>/win64/chrome-headless-shell-win64` to somewhere short like `C:\chs`, then pass `--browser-executable=C:\chs\chrome-headless-shell.exe` to `remotion render`, or set `$env:REMOTION_BROWSER` to that path for `npm run stills`.

@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, T, TEXT} from '../config';
-import {EASE_IN, EASE_IN_OUT, EXPO_OUT, clamp, inOut, popAt, prog} from '../lib/anim';
+import {EASE_IN, EASE_IN_OUT, EXPO_OUT, clamp, inOut, prog} from '../lib/anim';
 import {F, rand} from '../timeline';
 import {ErzaMark} from '../components/ErzaMark';
 import {Headline} from '../components/Headline';
@@ -74,7 +74,6 @@ export const LogoReveal: React.FC<{frame: number}> = ({frame}) => {
 
   const fill = prog(frame, form, 34, EXPO_OUT);
   const bars: [number, number, number] = [0, 1, 2].map((i) => prog(frame, form + 16 + i * 4, 26, EXPO_OUT)) as [number, number, number];
-  const badge = popAt(frame - (form + 34));
   const size = 176;
 
   return (
@@ -129,7 +128,7 @@ export const LogoReveal: React.FC<{frame: number}> = ({frame}) => {
           filter: fill < 0.98 || exit > 0.01 ? `blur(${(1 - fill) * 18 + exit * 10}px)` : undefined,
         }}
       >
-        <ErzaMark size={size} fill={fill} bars={bars} badge={badge} glow={1} />
+        <ErzaMark size={size} fill={fill} bars={bars} glow={1} />
       </div>
       <Headline
         frame={frame}
