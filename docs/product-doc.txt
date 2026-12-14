@@ -1,0 +1,619 @@
+Erza: Problem, Solution, Architecture, and Features
+An AI-powered Android notification organizer that understands the meaning and context of incoming notifications, classifies their relevance, and intelligently decides what deserves attention. Erza uses semantic embeddings and on-device classification to organize notifications into meaningful categories and deliver them at the appropriate priority.
+
+Platform: Android
+Scope: Product explanation, intended AI architecture, and capabilities grounded in the current application source. Proposed architectural capabilities are distinguished from verified implementation. Examples describe intended behavior, not measured results.
+
+1. Product overview
+Erza is an AI-powered notification organizer that understands what notifications mean rather than simply filtering them based on the application that sent them.
+
+Modern smartphones receive notifications from dozens of applications. However, not every notification deserves the same level of attention. A personal message, a work-related update, a payment confirmation, a promotional offer, and a security alert all have different levels of relevance and urgency.
+
+Traditional notification managers primarily depend on application-level settings, notification channels, and manually configured rules. They do not necessarily understand the semantic meaning of individual notifications.
+
+Erza approaches this problem differently.
+
+Its central intelligence pipeline uses semantic embeddings followed by notification classification to understand the context, purpose, and importance of incoming notifications.
+
+Instead of treating notifications as isolated text, Erza converts their meaning into numerical representations in an embedding space. These representations allow the system to distinguish between different kinds of information, such as:
+
+Personal conversations and messages.
+Work-related communication and professional updates.
+Financial transactions and payment notifications.
+Important reminders and time-sensitive information.
+Promotional content, advertisements, and spam.
+Routine application updates and informational messages.
+A notification classifier then evaluates the notification's context, importance, and urgency to determine whether it deserves attention.
+
+Based on the result, Erza decides whether to:
+
+Mute: Cancel the notification without reposting it.
+Let through: Repost the notification silently.
+Priority alert: Repost the notification with a high-priority alert, requesting Do Not Disturb bypass when needed.
+Explicit user-defined rules provide additional control, but the primary intelligence comes from semantic understanding and classification.
+
+The application currently provides three destinations: Inbox, Rules, and Settings.
+
+The core product vision is to make Erza an intelligent organizational layer between applications and the person receiving their notifications.
+
+2. The problem
+2.1 Notifications lack contextual intelligence
+Applications decide when and how to publish notifications, but they do not understand the user's overall attention requirements.
+
+A shopping application, messaging application, banking application, and workplace application all compete for the same notification space.
+
+The operating system generally presents these notifications according to application and channel settings rather than their actual semantic importance to the user.
+
+For example:
+
+A WhatsApp message from a colleague about an urgent production issue.
+A WhatsApp message containing a promotional link.
+A banking notification confirming a transaction.
+A shopping application advertising a limited-time discount.
+These notifications have different meanings and levels of importance, even when they originate from the same application.
+
+User impact: People must repeatedly inspect notifications to determine their relevance and whether they require immediate action.
+
+2.2 Traditional filtering is too rigid
+Most existing notification management approaches rely on application-level controls, keywords, or manually configured rules.
+
+These approaches have limitations:
+
+Application-level filtering treats notifications from the same application similarly.
+Keyword matching cannot reliably understand semantic meaning.
+Static rules require users to anticipate every situation.
+Broad blocking can suppress useful information alongside unwanted notifications.
+For example, muting an entire messaging application to avoid unnecessary messages can also hide important personal or professional communication.
+
+User impact: Users must compromise between receiving too many notifications and potentially missing important ones.
+
+2.3 Notifications need semantic understanding
+The same word or phrase can have different meanings depending on its context.
+
+A notification containing the word "payment" could represent:
+
+A successful payment confirmation.
+A payment failure requiring action.
+A promotional offer encouraging a purchase.
+A suspicious transaction alert.
+Simple keyword matching cannot reliably distinguish these situations.
+
+An intelligent notification manager needs to understand the meaning of the entire notification rather than relying exclusively on individual words.
+
+User impact: Without contextual understanding, notification decisions remain overly dependent on static conditions.
+
+2.4 Importance and urgency are different
+Not every useful notification deserves an immediate interruption.
+
+A work update may be important but not urgent. A security alert may be both important and urgent. A promotional notification may be neither.
+
+A useful notification manager should evaluate these dimensions separately.
+
+User impact: People need a system that distinguishes information worth keeping from information that deserves immediate attention.
+
+2.5 Notification content is sensitive
+Notifications can contain personal conversations, authentication codes, financial information, and work-related details.
+
+Sending this content to external AI services introduces additional privacy concerns.
+
+An intelligent notification organizer should perform its primary semantic processing and classification locally, without requiring a remote inference request for every notification.
+
+User impact: Users should be able to benefit from intelligent notification management without routinely transmitting private notification content to external services.
+
+These are product problem statements, not findings from a user study. No reduction in interruptions, classification accuracy, or time savings is claimed without measurement.
+
+3. Intended users and situations
+The primary audience is people managing a noisy personal Android phone.
+
+User situation	Need	Erza's response
+Working or studying	Separate professional communication from distractions	Identify work-related notifications and classify their importance
+Receiving personal messages	Preserve meaningful communication	Identify personal conversations and evaluate their urgency
+Receiving repeated promotional messages	Reduce unnecessary interruptions	Identify promotional and spam-like content
+Managing financial notifications	Recognize important transaction information	Classify financial notifications and their actionability
+Protecting quiet periods	Avoid unnecessary interruptions	Apply scheduled rules while allowing higher-priority notifications
+Reviewing notification activity	Understand what happened to incoming notifications	Organize available notification records in Inbox
+Preferring local processing	Protect notification content	Run the primary intelligence pipeline on-device
+4. The solution
+4.1 AI-powered notification organization
+Erza introduces an intelligent processing layer between the source application and the notification that ultimately reaches the user.
+
+The central idea is:
+
+Understand → Embed → Classify → Decide → Deliver
+
+Instead of immediately treating an incoming notification as something to display or suppress, Erza evaluates its semantic meaning and determines its appropriate delivery behavior.
+
+The intended processing pipeline consists of the following stages:
+
+Notification ingestion: Receive the notification through Android's notification listener.
+Content extraction: Extract available information such as the application name, notification title, message body, sender information, and contextual metadata.
+Semantic embedding: Pass the notification's textual content through a local embedding model to generate a numerical vector representing its semantic meaning.
+Contextual understanding: Use the embedding representation to identify the notification's likely context, such as personal, work, financial, promotional, social, or informational.
+Notification classification: Evaluate the notification's meaning, importance, urgency, and relevance using a local classification model.
+Decision making: Determine whether the notification should be muted, silently delivered, or promoted to a priority alert.
+Rule evaluation: Apply explicit user-defined rules and resolve conflicts according to the configured precedence.
+Notification replacement: Cancel the original notification and post an Erza notification using the selected delivery profile.
+History management: Store supported metadata and notification records for later review.
+The embedding and classification stages are the primary intelligence of Erza. Rules provide a deterministic customization layer around that intelligence.
+
+4.2 Internal architecture: Semantic embedding
+Purpose: Understand what a notification is about independently of the application that generated it.
+
+The first AI stage is a local text embedding model.
+
+An embedding model transforms text into a dense numerical vector. This vector represents semantic information learned by the model.
+
+For example, the following notifications have different wording but related meanings:
+
+"Your salary has been credited."
+"Monthly payroll has been deposited."
+"Your employer has transferred your salary."
+A keyword-based system might treat these as different messages. A semantic embedding model can represent their meanings in a similar region of its embedding space.
+
+Similarly, notifications about meetings, deadlines, invoices, deliveries, personal conversations, and advertisements can be represented according to their semantic characteristics.
+
+Intended processing:
+
+Extract the notification's available textual content.
+Normalize and prepare the text for the embedding model.
+Generate a semantic vector using the local model.
+Pass the resulting representation to the notification classification layer.
+Conceptually:
+
+Notification
+     |
+     v
+Text extraction
+     |
+     v
+Local embedding model
+     |
+     v
+Semantic vector
+     |
+     v
+Notification classification
+The embedding vector is not itself a final notification decision. It is a representation of meaning that subsequent models use to make decisions.
+
+Intended contextual categories:
+
+Context	Examples
+Personal	Family messages, friends, personal conversations
+Work	Meetings, colleagues, project updates, deadlines
+Financial	Transactions, salary, banking, payment confirmations
+Security	Authentication, suspicious activity, account alerts
+Social	Social interactions, comments, mentions
+Promotional	Discounts, offers, marketing campaigns
+Spam	Unwanted or suspicious promotional content
+Informational	Delivery updates, service status, routine updates
+These categories describe the intended semantic organization. They are not necessarily mutually exclusive. A notification can belong to multiple contextual categories.
+
+Current implementation boundary: The application source includes a local text encoder and ONNX feature extraction/scoring components. The complete semantic category architecture described here is the intended product direction; its full integration and category behavior should be validated before being presented as implemented.
+
+4.3 Internal architecture: Notification classification
+Purpose: Determine whether a notification is relevant, important, urgent, and worthy of interrupting the user.
+
+After generating the embedding, Erza passes the representation into its notification classification layer.
+
+This layer is responsible for translating semantic understanding into a practical delivery decision.
+
+The classifier should consider multiple dimensions:
+
+Context: What is the notification about?
+Importance: How valuable is this information to the user?
+Urgency: How quickly does the user need to know about it?
+Actionability: Does it require a response or immediate action?
+Relevance: Is it likely to be useful to the user?
+For example:
+
+Notification	Context	Importance	Urgency	Intended treatment
+Message from a family member	Personal	High	High	Priority alert
+Project deadline reminder	Work	High	High	Priority alert
+Routine team update	Work	Medium	Low	Silent repost
+Successful payment confirmation	Financial	Medium	Low	Silent repost
+Suspicious banking activity	Security	High	High	Priority alert
+Shopping discount	Promotional	Low	Low	Mute
+Repeated marketing message	Promotional	Low	Low	Mute
+These are illustrative decisions. Actual classification depends on the model, available context, and user preferences.
+
+Importance and urgency scoring
+The current ONNX scoring path calculates:
+
+combined score = 0.6 × importance + 0.4 × urgency
+Combined ONNX score	Outcome
+At most 3.5	Mute
+Greater than 3.5 and less than 7.5	Silent repost
+At least 7.5	Priority repost
+Illustrative calculations:
+
+Importance 2, urgency 3 → 2.4 → Mute.
+Importance 6, urgency 5 → 5.6 → Silent repost.
+Importance 9, urgency 8 → 8.6 → Priority repost.
+These thresholds describe the existing ONNX scoring path. They are implementation values, not user-adjustable controls or guaranteed outcomes.
+
+The semantic embedding and contextual classification architecture is intended to provide richer inputs to this decision process.
+
+The separate local LLM fallback has its own decision logic.
+
+4.4 The final decision layer
+Purpose: Convert the classifier's output into an appropriate notification delivery action.
+
+Once the notification has been embedded and classified, Erza determines the appropriate delivery behavior.
+
+There are three outcomes:
+
+Outcome	Original notification	Replacement	Intended experience
+Mute	Canceled	None	Remove unwanted notifications
+Let through	Canceled	Silent Erza notification	Keep useful information without an additional audible alert
+Priority alert	Canceled	High-priority Erza notification	Interrupt the user when information deserves immediate attention
+The classifier determines the default behavior. Explicit user rules can override that default.
+
+For example, a classifier may consider a routine work notification suitable for silent delivery. However, a user-defined sender rule can promote a notification from a specific person to a priority alert.
+
+This separation allows Erza to combine automated intelligence with direct user control.
+
+4.5 Explicit rules as a secondary control layer
+Rules provide deterministic control for people who want to define specific notification preferences.
+
+When multiple rules match, Erza selects the most permissive delivery outcome:
+
+Priority alert > Let through > Mute
+
+For example, a schedule rule can mute notifications during a focus period while a sender rule requests priority alerts for a particular person.
+
+If both match, the priority alert wins.
+
+Rules are not the primary intelligence mechanism. They complement the embedding and classification pipeline by allowing explicit preferences to take precedence over automated decisions.
+
+4.6 Notification cancellation and replacement
+Erza introduces a delivery decision between the source application's notification and the replacement notification the person receives.
+
+The current implementation follows this sequence:
+
+Android's notification listener supplies the notification to Erza.
+Erza skips its own notifications and selected Android/System UI packages.
+Erza first attempts a short system snooze while evaluating the notification.
+Enabled rules are evaluated.
+If no rule matches, the local classification path determines the outcome.
+Erza cancels the original notification.
+Erza either posts no replacement, posts a silent replacement, or posts a priority replacement.
+Supported history metadata is recorded.
+Android notifies a listener after the original notification has been posted. Therefore, Erza cannot guarantee that the original never briefly appears, sounds, or vibrates.
+
+The replacement belongs to Erza and uses Erza's notification channels.
+
+5. Detailed features
+5.1 Semantic notification embeddings
+Purpose: Understand the meaning of individual notifications.
+
+The embedding model is the foundation of Erza's intelligence.
+
+Rather than treating each notification as a collection of independent keywords, the model generates a semantic representation of the entire available notification text.
+
+This allows Erza to identify related messages even when they use different vocabulary.
+
+Examples:
+
+"Your order has been shipped."
+"Your package is on its way."
+"The courier has picked up your parcel."
+These messages communicate similar information despite their different wording.
+
+The resulting embeddings can be used as inputs for contextual classification, similarity-based organization, and future personalization features.
+
+Intended benefit: More flexible notification understanding than static keyword matching.
+
+Current boundary: The application source contains a local text encoder and ONNX feature extraction components. A fully integrated semantic organization pipeline, including the proposed category mapping and embedding-based similarity behavior, requires implementation and validation.
+
+5.2 Contextual notification classification
+Purpose: Identify the type and relevance of incoming notifications.
+
+The classifier uses semantic information to identify the notification's context.
+
+Its intended responsibilities include:
+
+Identifying personal and professional communication.
+Distinguishing financial and security notifications.
+Recognizing promotional and spam-like content.
+Identifying informational and routine updates.
+Estimating importance and urgency.
+Determining whether a notification deserves immediate attention.
+Classification and priority are separate concepts.
+
+For example, a notification can be classified as Work without necessarily requiring a priority alert.
+
+Current boundary: The existing ONNX path scores importance, urgency, and category. The expanded contextual classification behavior described above represents the intended architecture and should not be confused with fully validated production behavior.
+
+5.3 Notification priority decisions
+Purpose: Decide whether a notification deserves to interrupt the user.
+
+The classifier's output determines the default delivery action.
+
+Low-priority notifications can be muted.
+Useful but non-urgent notifications can be reposted silently.
+Important and urgent notifications can be promoted to priority alerts.
+The current ONNX scoring thresholds are:
+
+At most 3.5: Mute.
+Greater than 3.5 and less than 7.5: Silent repost.
+At least 7.5: Priority repost.
+Current boundary: The local LLM fallback has separate decision logic, and its native packaging and operational availability require validation.
+
+5.4 App rules
+Purpose: Give notifications from selected apps a consistent default treatment.
+
+Users can enter one or more exact app display names.
+
+Matching requires the whole name and ignores letter case. The editor also offers suggestions from app names observed in notification history.
+
+Available actions: Mute, Let through, Priority alert.
+
+Example: A rule for a frequently noisy shopping app can mute its notifications.
+
+Current boundary: Matching uses the displayed app name, not the package identifier.
+
+5.5 Keyword rules
+Purpose: Control delivery based on words or phrases inside a notification.
+
+Users add one or more phrases and choose whether to search the title, message body, or both.
+
+Matching is case-insensitive, and any configured phrase can trigger the rule.
+
+Available actions: Mute, Let through.
+
+Example: Mute notifications containing "limited-time offer."
+
+Current boundary: Matching is substring-based. It does not provide regular expressions, whole-word matching, or a priority-alert action in the current editor.
+
+5.6 Sender rules
+Purpose: Apply a delivery preference to notifications associated with a particular sender pattern.
+
+Users define patterns that match the displayed sender/title or its derived sender identifier.
+
+Matching ignores letter case. The * wildcard matches any text; the rest of the pattern is treated literally.
+
+Available actions: Mute, Priority alert.
+
+Example: A pattern such as Alex* can request a priority replacement for matching notification senders.
+
+Current boundary: A match reflects notification text supplied by the source app. It is not verification of a contact's identity.
+
+5.7 Schedule rules
+Purpose: Establish recurring periods during which matching notifications should be muted.
+
+Users select weekdays and a start/end hour.
+
+Overnight intervals are supported, and higher-priority matching rules can still request delivery.
+
+Available action: Mute.
+
+Example: Select every day and 22:00–07:00 to mute during a recurring overnight period.
+
+Current boundaries: Schedules use whole hours, with an inclusive start and exclusive end. Category-specific schedules and minute-level precision are not supported.
+
+5.8 Guided rule creation and management
+Purpose: Make delivery preferences understandable before they are saved.
+
+The editor has three steps:
+
+Choose a rule type.
+Configure conditions and action.
+Review and save.
+Users can name a rule, save it enabled or disabled, edit it, toggle it, or delete it with confirmation.
+
+Rules are grouped into Enabled, Disabled, and Needs setup.
+
+Validation catches missing names or conditions, unsupported actions, and invalid schedules.
+
+5.9 On-device classification
+Purpose: Perform notification understanding and decision-making locally.
+
+Erza's primary architecture is designed around local inference.
+
+The current scoring path uses ONNX models for importance, urgency, and category, alongside a local text encoder and contextual inputs such as time of day and notification structure.
+
+The source also includes a local Qwen3 fallback path for cases where ONNX scoring is unavailable or fails.
+
+This architecture is intended to reduce dependence on remote inference services and avoid routinely transmitting notification content to external AI providers.
+
+Current boundaries:
+
+The local ONNX scoring implementation exists.
+The expanded embedding-to-context-classification pipeline requires integration and validation.
+Native packaging and operational availability of the Qwen3 fallback require validation.
+Local classification does not establish an absolute guarantee that no application data can leave the device.
+5.10 Personalization foundation
+Purpose: Adapt notification decisions to individual preferences over time.
+
+The implementation includes a local correction layer on top of the base model scores.
+
+It stores category-specific weights and constrains each importance and urgency adjustment to a maximum magnitude of two points.
+
+The intended direction is to improve notification relevance through feedback, allowing the system to account for individual preferences.
+
+For example, two users may assign different importance to the same category of notification.
+
+Current status: The learning foundation exists, but reliable learning from notification opens and dismissals is not established. The current removal-reason mapping and association between original notifications and reposted copies need correction and validation.
+
+This feature should be described as a personalization foundation rather than a proven adaptive learning system.
+
+5.11 Inbox review, search, and read state
+Purpose: Make recorded notification handling visible and reviewable.
+
+Inbox offers:
+
+Category filters: All, Urgent, Updates, Social, and Promos.
+Rolling time windows: Last 24 hours, Last 7 days, and Last 30 days.
+Case-insensitive search over app names and available saved titles/messages.
+Newest-first results, relative timestamps, and unread counts.
+Details with app information, exact date/time, category, and available saved content.
+Explicit Mark as read and Mark shown read actions.
+Loading, empty-result, retry, and action-error states.
+Muted entries display "Muted · Content not saved."
+
+Their titles and messages cannot be recovered from Erza history or searched by message text.
+
+Current boundary: The live service currently writes muted-notification metadata to history. It does not write a complete history of silent and priority replacements. Inbox is therefore not yet a complete delivery audit trail.
+
+5.12 Local storage and content minimization
+Purpose: Reduce the amount of notification content retained while supporting rules and history.
+
+The Room database uses SQLCipher encryption.
+
+Its passphrase is encrypted using an Android Keystore key before being stored in app-private preferences.
+
+Muted notifications are recorded without their title or body. Metadata can include the app/package, timestamp, category, and sender-derived identifier.
+
+A daily maintenance worker deletes history older than 90 days when it runs.
+
+Current boundaries:
+
+Metadata can still identify a person or application.
+General preferences and sender-statistics caches use separate storage.
+Database encryption should not be described as encryption of every stored value.
+The manifest declares Internet access and allows Android backup.
+Local classification does not establish an absolute guarantee that no data can ever leave the phone.
+5.13 Permission guidance and Android settings
+Purpose: Help the person enable the system access required for cancellation and reposting.
+
+The launcher explains notification access and opens the relevant Android settings screen.
+
+Access is checked again when the person returns, and revoked access brings back the permission gate.
+
+Settings separately links to Erza's notification controls and DND policy access.
+
+5.14 Appearance and adaptive interface
+Purpose: Keep notification review comfortable across screen sizes and appearance preferences.
+
+Users can choose System, Light, or Dark appearance.
+
+On Android 12 and later, Erza uses Android's wallpaper-derived or selected system color palette.
+
+Navigation adapts from a bottom bar on narrow layouts to a rail on wider layouts.
+
+Inbox details open in a bottom sheet on smaller screens and a side-by-side pane on wider screens.
+
+The interface uses Material 3 Expressive components, labeled controls, read-state semantics, and explicit error messages.
+
+These are accessibility-oriented implementation choices, not a claim of completed accessibility certification.
+
+6. Example user journeys
+Journey A: Automatically organize work notifications
+The person grants Erza notification access.
+A workplace application posts a notification about an upcoming project deadline.
+Erza extracts the notification's available text and metadata.
+The local embedding model generates a semantic representation.
+The classification layer identifies the notification as work-related.
+The classifier evaluates its importance and urgency.
+Erza determines whether the notification deserves a priority alert or silent delivery.
+The original notification is canceled and replaced using the selected delivery profile.
+Result: The notification is evaluated according to its meaning and urgency rather than being treated like every other notification from the same application.
+
+Journey B: Identify and suppress promotional notifications
+A shopping application posts a promotional notification.
+Erza generates its semantic embedding.
+The classifier identifies promotional content and evaluates its relevance.
+The notification receives a low importance and urgency score.
+Erza cancels the original without posting a replacement.
+Inbox records the supported metadata.
+Result: Promotional notifications can be filtered based on their content rather than requiring the user to mute the entire application.
+
+Journey C: Escalate an important personal message
+A messaging application posts a notification from a person.
+Erza extracts the sender and message information.
+The embedding model represents the notification's semantic meaning.
+The classifier evaluates its personal context, importance, and urgency.
+The system determines that the notification deserves immediate attention.
+Erza cancels the original and posts a priority replacement.
+Android's DND policy and notification channel settings determine the final alert behavior.
+Result: A message can receive stronger delivery because of its content and context, not merely because of its source application.
+
+Journey D: Apply an explicit user preference
+The person creates a Sender rule for a particular sender pattern.
+They choose Priority alert.
+A notification matching the sender pattern arrives.
+Erza evaluates its rules.
+The explicit rule overrides a simultaneous lower-priority mute decision.
+The notification is reposted through Erza's priority channel.
+Result: User-defined preferences can take precedence over automated classification.
+
+Journey E: Review recorded activity
+The person opens Inbox.
+They choose Last 7 days.
+They narrow the list by category or app-name search.
+They open a record to see available details and its handling label.
+Where unread records exist, they mark individual records or the shown results as read.
+Result: The person can review supported notification history, although the current live persistence pipeline primarily records muted-notification metadata.
+
+7. Capability status and architecture boundaries
+"Present" means a source implementation was inspected. It does not mean a release, device test, or performance benchmark was completed.
+
+Capability	Current status
+Notification ingestion through Android listener	Present
+Original notification cancellation	Present
+Silent and high-priority replacement	Present
+DND bypass request	Present; Android permissions and channel settings apply
+Local text encoder	Present
+ONNX importance and urgency scoring	Present
+ONNX category scoring	Present
+Full semantic contextual organization pipeline	Intended architecture; integration requires validation
+Expanded personal/work/financial/promotional classification	Intended architecture; requires validation
+Semantic similarity-based organization	Future architectural capability; not established by current source
+Local Qwen3 fallback	Source exists; native packaging and operation require validation
+App, keyword, sender, and schedule rules	Present, with the action limits described above
+Rule conflict resolution	Present: Priority alert > Let through > Mute
+Interaction-based personalization	Foundation present; feedback mapping requires correction
+Inbox search, filters, details, and read actions	Present for stored records
+Complete history of all delivery outcomes	Incomplete
+Encrypted notification database	Present through SQLCipher and a Keystore-protected passphrase
+Appearance and adaptive navigation	Present
+Additional product limits:
+
+Android notification listeners cannot guarantee prevention of the original alert before Android posts it.
+Reposted notifications currently lack the source app's original interactive actions.
+Model-unavailable behavior needs validation; graceful fallback should not be assumed when both model paths are unavailable.
+Complete delivery statistics, measured focus improvement, and reliable behavioral learning should not be claimed from the existing history pipeline.
+The current build targets Android devices with a minimum API level of 28 and packages native libraries for ARM64.
+A release signing configuration is not supplied in the checked build file.
+8. Product positioning
+One-sentence description
+Erza is an AI-powered Android notification organizer that understands the meaning of incoming notifications through semantic embeddings and on-device classification, then intelligently decides what deserves attention.
+
+Short description
+Your phone receives hundreds of notifications, but not all of them deserve your attention.
+
+Erza uses on-device AI to understand what each notification means, identify its context, and evaluate its importance and urgency.
+
+It organizes personal, professional, financial, promotional, and informational notifications, then decides whether to mute them, deliver them silently, or raise a priority alert.
+
+Instead of relying entirely on static filters, Erza understands notifications at the content level and adapts their delivery to what matters.
+
+Detailed description
+Erza is an AI-powered Android notification organizer built around semantic understanding and intelligent notification classification.
+
+It uses a local embedding model to transform notification content into semantic representations, allowing the system to understand the context and meaning of incoming messages.
+
+A notification classification layer evaluates these representations to identify the type of information, estimate importance and urgency, and determine whether the notification deserves the user's attention.
+
+Based on this evaluation, Erza cancels the original notification and either suppresses it, reposts it silently, or replaces it with a priority alert that can request Do Not Disturb bypass.
+
+Explicit app, keyword, sender, and schedule rules provide additional customization, allowing user-defined preferences to override automated decisions.
+
+Its primary intelligence is designed to operate on-device, reducing dependence on remote AI services for continuous notification processing.
+
+Core product principles
+Understand before filtering: Determine what a notification means instead of relying only on its source application or keywords.
+Context over application identity: Notifications from the same application can have different meanings and priorities.
+Importance is not urgency: Useful information does not always deserve an immediate interruption.
+AI first, rules second: Automated semantic understanding provides the default decision, while explicit rules offer deterministic user control.
+Local intelligence: Perform primary notification understanding and classification on-device.
+User remains in control: Allow people to customize how their notifications are delivered.
+Intended benefits
+Reduce unnecessary audible interruptions.
+Distinguish personal, professional, financial, and promotional information.
+Recognize important notifications based on content and context.
+Provide a stronger delivery path for urgent information.
+Reduce reliance on manually maintained filtering rules.
+Keep primary AI classification local.
+Make notification handling more understandable and customizable.
+These benefits should be validated through real-device testing and user feedback.

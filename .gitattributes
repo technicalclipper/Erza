@@ -1,0 +1,8 @@
+# Same line endings for everyone, whatever their OS
+* text=auto eol=lf
+
+# Binary files
+*.mp4 binary
+*.wav binary
+*.png binary
+*.jpg binary

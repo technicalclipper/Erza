@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Demo video: generated files (the main render, erza-video/out/erza-demo.mp4, is tracked)
+erza-video/out/*
+!erza-video/out/erza-demo.mp4
+erza-video/public/sfx/sfx.wav
+
+# Remotion / build caches
+.remotion/
+dist/
+build/
+
+# Android (for the app, when it lands here)
+.gradle/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks
