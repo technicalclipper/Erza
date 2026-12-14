@@ -14,6 +14,7 @@ An Android app idea: an on-device AI that reads each notification, understands i
 | [`docs/review.md`](docs/review.md) | Review of the product doc: what's strong and what to fix |
 | [`docs/prototype-plan.md`](docs/prototype-plan.md) | What to build in the 5-day prototype round if shortlisted |
 | [`docs/hackathon.md`](docs/hackathon.md) | Hackathon facts: tracks, prize, eligibility, registration |
+| [`docs/top15-assessment.md`](docs/top15-assessment.md) | Honest odds of making the top 15, compared with Google and Apple's versions and past winners, and what to change |
 | [`docs/name-ideas.md`](docs/name-ideas.md) | Alternative product names, in case "Erza" changes |
 
 ## Key dates
