@@ -11,6 +11,13 @@ erza-video/public/sfx/sfx.wav
 dist/
 build/
 
+# Pitch deck (Next.js) build output
+.next/
+deck/out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
 # Android (for the app, when it lands here)
 .gradle/
 local.properties
