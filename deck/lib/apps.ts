@@ -12,9 +12,3 @@ export const APPS: Record<AppId, {name: string; color: string}> = {
 };
 
 export type Outcome = 'priority' | 'silent' | 'muted';
-
-export const OUTCOME_LABEL: Record<Outcome, string> = {
-  priority: 'Priority alert',
-  silent: 'Delivered silently',
-  muted: 'Muted',
-};

@@ -1,20 +1,19 @@
 # Erza pitch deck
 
-An 11-slide pitch deck built as a Next.js website. It uses the same colours, fictional apps and logo as the demo video.
+A 10-slide pitch deck built as a Next.js website, on the same template as the Show Auditions deck: a fixed 1920×1080 stage scaled to the window, Instrument Serif / Instrument Sans / DM Mono, and the `bg.jpg` glow background.
 
 | # | Slide | Point it makes |
 |---|---|---|
-| 1 | Intro | Never miss what matters. |
-| 2 | The problem | Your phone can't tell a fraud alert from a sale. |
-| 3 | Who suffers | Students, professionals, families, bank and UPI users, and what each one loses. |
-| 4 | How it hurts | Buried, broken focus, all or nothing, fake urgency. |
-| 5 | Is it worth solving? | Four sourced numbers. |
-| 6 | Should it be solved? | Yes, with guardrails. |
-| 7 | How we solve it | Catch, understand, score, act. Three outcomes. |
-| 8 | You stay in control | Priorities, context, rules. |
-| 9 | Uses | The same app gets different decisions. |
-| 10 | On-device AI and privacy | Runs on the phone and stays on the phone. |
-| 11 | Close | Recap. |
+| 1 | Cover | Never miss what matters. |
+| 2 | The problem | One buzz for everything. |
+| 3 | Who it costs | Students, professionals, families, bank and UPI users. |
+| 4 | How often | Four sourced numbers. |
+| 5 | How it works | Catch, understand, score, act. Three outcomes. |
+| 6 | Under the hood | Embedding, similar past alerts, gradient boosting, heads-up over Do Not Disturb. |
+| 7 | You stay in control | Priority people, context, rules. |
+| 8 | Same app, different call | It reads the message, not the logo. |
+| 9 | On-device AI | Runs on the phone and stays on the phone. |
+| 10 | Close | Recap. |
 
 ## Run it
 
@@ -27,34 +26,34 @@ Open http://localhost:3000.
 
 | Action | Keys |
 |---|---|
-| Next slide | `→` `↓` `Space` `PageDown`, a scroll or a swipe |
-| Previous slide | `←` `↑` `Shift+Space` `PageUp` |
+| Next slide | `→` `↓` `Space` `PageDown`, click the right of the screen, or swipe |
+| Previous slide | `←` `↑` `PageUp`, click the left third, or swipe |
 | First or last slide | `Home` / `End` |
 | Full screen | `F` |
 
-Every slide has its own link, for example `/#privacy`. On a phone or a portrait screen, the deck becomes one page you scroll.
+Every slide has its own link, for example `/#8`. Below 900px wide the deck becomes one page you scroll.
 
 ## Edit it
 
 | To change | Edit |
 |---|---|
 | Product name, tagline, event line | `lib/brand.ts` (every slide uses it) |
-| One slide's text or layout | `slides/<Slide>.tsx` |
-| Slide order, or adding and removing slides | `app/page.tsx` |
-| Colours, sizes, animation | `app/globals.css` |
+| Slide text, layout, order | `app/slides.tsx` |
+| Colours, type, motion | `app/globals.css` (animations restart each time a slide is shown; off under reduced motion) |
+| Animated SVGs | `app/motion.tsx` |
 | Fictional apps | `lib/apps.ts` |
 
-All sizes use `--u`, which is 1% of the slide width. Each slide keeps its layout at any window size, so if it fits at one size it fits at all of them.
+Slides are laid out in pixels on a 1920×1080 stage and scaled to fit. Below 900px wide they stack into one scrolling page on a 720px canvas.
 
 ## Export as PDF
 
-Open the deck in Chrome, press `Ctrl+P` and choose **Save as PDF**. Turn on **Background graphics**. Each slide prints as its own 16:9 page.
+Open the deck in Chrome, press `Ctrl+P` and choose **Save as PDF**. Turn on **Background graphics**. Only the current slide prints; for a full PDF, print each slide or screenshot them.
 
 ## Put it online
 
 `npm run build` makes a static site. The quickest host is Vercel: import the GitHub repo and set the root directory to `deck`.
 
-## Sources for slide 5
+## Sources for slide 4
 
 - **237 notifications a day:** median for 11–17-year-olds over a week of tracking on Android phones. [Common Sense Media, *Constant Companion*, 2023](https://www.commonsensemedia.org/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day). Over a 16-hour waking day, that is about one every four minutes.
 - **95% of WhatsApp users surveyed:** get one or more unsolicited commercial messages every day. [LocalCircles survey, Feb 2023](https://business-standard.com/article/current-affairs/95-whatsapp-users-in-india-receive-pesky-communication-every-day-survey-123022201184_1.html).
